@@ -13,6 +13,8 @@
  * Renderer-only extension modules (DOM code) go in the lazy `app()` function
  * so the main process — which imports this file — never evaluates them.
  */
+import { self } from "@cldmv/rummage/runtime";
+
 export default {
 	name: "rascal",
 	title: "Rascal",
@@ -42,16 +44,16 @@ export default {
 	// ── renderer config (everything runApp accepts) ──────────────────────
 	brand: { text: "Rascal" /*, iconId: "ui.grid" */ },
 
-	// Top-bar menus. The function-of-runtime form lets action callbacks
-	// reach context.extensions via the api() helper passed in.
-	menus: ({ api }) => [
+	// Top-bar menus. Actions reach rummage's built-ins through the composed
+	// tree: `self` from "@cldmv/rummage/runtime".
+	menus: () => [
 		{ id: "file", label: "File", items: [
 			{ items: [{ icon: "✕", text: "Exit", action: () => window.host?.window?.close?.() }] }
 		] },
 		{ id: "view", label: "View", items: [{ items: [
 			{ icon: "↺", text: "Reload window",   action: () => window.host?.window?.reload?.() ?? location.reload() },
 			{ icon: "⚙", text: "Toggle DevTools", action: () => window.host?.window?.toggleDevTools?.() },
-			{ icon: "⚙", text: "Settings",        action: () => api("settings-pages")?.openContent?.({ scope: "full" }) }
+			{ icon: "⚙", text: "Settings",        action: () => self.settings.pages.openContent({ scope: "full" }) }
 		] }] },
 		{ id: "help", label: "Help", items: [{ items: [
 			{ icon: "ⓘ", builtin: "about" }
