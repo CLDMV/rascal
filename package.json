@@ -15,11 +15,11 @@
 	"main": "src/app.mjs",
 	"dependencies": { "@cldmv/rummage": "workspace:*" },
 	"devDependencies": {
-		"@cldmv/vitest-runner": "^1.11.5",
-		"@vitest/coverage-v8": "^5.1.1",
+		"@cldmv/vitest-runner": "^2.0.0",
+		"@vitest/coverage-v8": "^5.1.2",
 		"electron": ">=42",
 		"electron-builder": "^26.0.0",
-		"vitest": "^5.1.1"
+		"vitest": "^5.1.2"
 	},
 	"scripts": {
 		"test": "node tests/run-vitest.mjs",
