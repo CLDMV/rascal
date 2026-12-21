@@ -4,18 +4,46 @@
 	"description": "Rascal — a self-hosted media platform built on @cldmv/rummage.",
 	"type": "module",
 	"license": "Apache-2.0",
-	"author": { "name": "Shinrai", "company": "CLDMV", "email": "git+npm@cldmv.net", "url": "https://cldmv.net" },
-	"contributors": [{ "name": "CLDMV", "url": "https://github.com/CLDMV" }],
-	"funding": { "type": "github", "url": "https://github.com/sponsors/shinrai" },
-	"engines": { "node": ">=22.15.0" },
-	"devEngines": { "runtime": { "name": "node", "version": ">=22.22.0", "onFail": "error" } },
-	"repository": { "type": "git", "url": "git+https://github.com/CLDMV/rascal.git" },
-	"bugs": { "url": "https://github.com/CLDMV/rascal/issues" },
+	"author": {
+		"name": "Shinrai",
+		"company": "CLDMV",
+		"email": "git+npm@cldmv.net",
+		"url": "https://cldmv.net"
+	},
+	"contributors": [
+		{
+			"name": "CLDMV",
+			"url": "https://github.com/CLDMV"
+		}
+	],
+	"funding": {
+		"type": "github",
+		"url": "https://github.com/sponsors/shinrai"
+	},
+	"engines": {
+		"node": ">=22.15.0"
+	},
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": ">=22.22.0",
+			"onFail": "error"
+		}
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/CLDMV/rascal.git"
+	},
+	"bugs": {
+		"url": "https://github.com/CLDMV/rascal/issues"
+	},
 	"homepage": "https://github.com/CLDMV/rascal#readme",
 	"main": "src/app.mjs",
-	"dependencies": { "@cldmv/rummage": "workspace:*" },
+	"dependencies": {
+		"@cldmv/rummage": "workspace:*"
+	},
 	"devDependencies": {
-		"@cldmv/vitest-runner": "^2.2.3",
+		"@cldmv/vitest-runner": "^2.2.4",
 		"@vitest/coverage-v8": "^5.1.2",
 		"electron": ">=42",
 		"electron-builder": "^26.0.0",
@@ -37,7 +65,12 @@
 	"build": {
 		"appId": "net.cldmv.rascal",
 		"productName": "Rascal",
-		"files": ["src/**", "node_modules/**"],
-		"win": { "target": "nsis" }
+		"files": [
+			"src/**",
+			"node_modules/**"
+		],
+		"win": {
+			"target": "nsis"
+		}
 	}
 }
