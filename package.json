@@ -45,7 +45,6 @@
 	"devDependencies": {
 		"@cldmv/vitest-runner": "^2.2.4",
 		"@vitest/coverage-v8": "^5.1.2",
-		"electron": ">=42",
 		"electron-builder": "^26.0.0",
 		"vitest": "^5.1.2"
 	},
@@ -53,8 +52,8 @@
 		"test": "node tests/run-vitest.mjs",
 		"coverage": "node tests/run-vitest.mjs --coverage-quiet",
 		"ci:coverage": "npm run coverage",
-		"start": "electron .",
-		"dev": "electron . --dev",
+		"start": "rummage run --target desktop",
+		"dev": "rummage run --target desktop --dev",
 		"start:http": "rummage run --target desktop --renderer src --http",
 		"build:web": "rummage build --target web --renderer src",
 		"build": "electron-builder",
@@ -63,6 +62,7 @@
 		"launchLocal:dev": "node .deskport/trigger.mjs dev"
 	},
 	"build": {
+		"extends": "./tools/electron-builder-seal.mjs",
 		"appId": "net.cldmv.rascal",
 		"productName": "Rascal",
 		"files": [
